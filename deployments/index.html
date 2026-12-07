@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153858">
+  <title>Deployments · My Homelab</title>
+  <link rel="stylesheet" href="../pages.css">
+  <script src="../dashboard-config.js" defer></script>
+  <script src="../deployments.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <a class="back" href="../index.html">← My Homelab</a>
+    <header class="page-header">
+      <h1 id="deployment-title">Deployments</h1>
+      <p id="deployment-description"></p>
+    </header>
+    <p class="empty" id="deployment-status" role="status">Loading deployments…</p>
+    <ul class="deployment-list" id="deployment-list" hidden></ul>
+  </main>
+</body>
+</html>

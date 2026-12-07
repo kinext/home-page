@@ -9,13 +9,13 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238ed6ff'/%3E%3Cpath d='M5 23l8-13 5 8 3-5 6 10z' fill='none' stroke='%23122f50' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preload" as="image" href="./mountain.jpg">
   <link rel="stylesheet" href="./styles.css">
+  <script src="./dashboard-config.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
     <symbol id="mountain" viewBox="0 0 24 24"><path d="m2 20 8-14 5 8 3-5 4 11H2Z"/><path d="m7.5 10.5 2.5 2.5 2-2"/></symbol>
     <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
-    <symbol id="settings" viewBox="0 0 24 24"><path d="m10 3-.7 2.5-2 .9-2.4-.8-2 3.4L4.7 11v2l-1.8 2 2 3.4 2.4-.8 2 .9.7 2.5h4l.7-2.5 2-.9 2.4.8 2-3.4-1.8-2v-2l1.8-2-2-3.4-2.4.8-2-.9L14 3Z"/><circle cx="12" cy="12" r="3"/></symbol>
     <symbol id="nas" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M12 7.5h5m-5 9h5"/></symbol>
     <symbol id="jellyfin" viewBox="0 0 24 24"><path d="M10 4c1-1.5 3-1.5 4 0l7 13c1 2-.3 3-2 3H5c-1.7 0-3-1-2-3Z"/><path d="m12 10 4 6H8Z"/></symbol>
     <symbol id="radarr" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 9 4-4m2 4 4-4m2 4 4-4M3 9h18m-11 3 5 2.5-5 2.5Z"/></symbol>
@@ -42,9 +42,6 @@
 
   <header class="topbar">
     <h1 class="brand"><span class="brand__mark"><svg><use href="#mountain"/></svg></span>My Homelab</h1>
-    <button class="icon-button" id="settings-button" aria-label="Edit service links" title="Edit service links">
-      <svg><use href="#settings"/></svg>
-    </button>
   </header>
 
   <div class="launcher" id="launcher">
@@ -68,25 +65,10 @@
           </details>
         </li>
       </ul>
-      <button class="launcher__settings" id="panel-settings"><svg><use href="#settings"/></svg>Edit links</button>
     </nav>
   </div>
 
   <footer class="photo-credit"><a href="https://www.pexels.com/photo/landscape-photography-of-mountain-with-snow-52710/" target="_blank" rel="noopener noreferrer" aria-label="Matterhorn photograph on Pexels">Matterhorn, Switzerland</a></footer>
 
-  <dialog id="settings-dialog" aria-labelledby="settings-title" aria-describedby="settings-description">
-    <form id="settings-form">
-      <div class="dialog__body">
-        <h2 id="settings-title">Service links</h2>
-        <p id="settings-description">Override a service URL or leave it blank to use its default ksjves.com path. Overrides are saved in this browser.</p>
-        <div class="fields" id="settings-fields"></div>
-        <p class="form-error" id="form-error" role="alert"></p>
-      </div>
-      <div class="dialog__actions">
-        <button type="button" class="secondary-button" id="cancel-settings">Cancel</button>
-        <button type="submit" class="primary-button">Save links</button>
-      </div>
-    </form>
-  </dialog>
 </body>
 </html>
