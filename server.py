@@ -17,7 +17,7 @@ from waitress import serve
 
 ROOT = Path(__file__).resolve().parent
 PUBLIC_FILES = {
-    "index.html", "styles.css", "app.js", "dashboard-config.js",
+    "index.html", "home.css", "launcher.js", "dashboard-config.js",
     "mountain.jpg", "pages.css", "deployments.js",
 }
 SERVICES = {
@@ -197,6 +197,8 @@ def create_app():
             "base-uri 'none'; form-action 'self'"
         )
         if request.path.startswith("/admin") or request.path == "/api/public":
+            response.headers["Cache-Control"] = "no-store"
+        elif response.mimetype in {"text/html", "text/css", "text/javascript", "application/javascript"}:
             response.headers["Cache-Control"] = "no-store"
         if request.path == "/api/public":
             response.headers["Access-Control-Allow-Origin"] = "https://kinext.github.io"

@@ -161,6 +161,8 @@ svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-
   transition: transform 260ms cubic-bezier(.2,.75,.25,1), visibility 260ms;
 }
 .launcher.is-open .launcher__panel { transform: none; visibility: visible; }
+.launcher:not(.is-ready):is(:hover, :focus-within) .launcher__panel { transform: none; visibility: visible; }
+.launcher:not(.is-ready) .panel-close { display: none; }
 .launcher__heading { display: flex; align-items: center; justify-content: space-between; padding: .13rem .33rem .5rem .65rem; }
 .launcher__heading h2 { margin: 0; font-size: 1.28rem; letter-spacing: -.03em; }
 .panel-close { display: flex; align-items: center; border: 0; background: transparent; color: inherit; }
@@ -189,11 +191,20 @@ svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-
   width: 2.18rem;
   height: 2.18rem;
   border-radius: .7rem;
-  color: var(--app-color);
+  color: var(--app-color, #bceaff);
   background: linear-gradient(150deg, #254969, #10273f);
   box-shadow: 0 2px 6px #22476a31;
 }
 .app__icon svg { width: 1.12rem; height: 1.12rem; }
+.app[data-service="nas"] { --app-color: #62b4ff; }
+.app[data-service="jellyfin"] { --app-color: #bca3ff; }
+.app[data-service="radarr"] { --app-color: #ffd67c; }
+.app[data-service="sonarr"] { --app-color: #81def2; }
+.app[data-service="qbittorrent"] { --app-color: #8bd5ff; }
+.app[data-service="jellyseerr"] { --app-color: #c5b5ff; }
+.app[data-service="prowlarr"] { --app-color: #ffbc93; }
+.app[data-service="stalwart"] { --app-color: #aabaff; }
+#deployments-link { --app-color: #85e4cf; }
 .app__copy { display: grid; gap: .1rem; }
 .app strong { font-size: .89rem; font-weight: 675; }
 .app small { font-size: .72rem; color: #294f6f; }

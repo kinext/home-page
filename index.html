@@ -8,9 +8,9 @@
   <title>My Homelab</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238ed6ff'/%3E%3Cpath d='M5 23l8-13 5 8 3-5 6 10z' fill='none' stroke='%23122f50' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preload" as="image" href="./mountain.jpg">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./home.css">
   <script src="./dashboard-config.js" defer></script>
-  <script src="./app.js" defer></script>
+  <script src="./launcher.js" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -48,12 +48,26 @@
     <button class="launcher__tab" id="launcher-button" aria-controls="app-panel" aria-expanded="false" title="Apps">
       <svg><use href="#grid"/></svg><span>Apps</span>
     </button>
-    <nav class="launcher__panel" id="app-panel" aria-label="Homelab apps" inert>
+    <nav class="launcher__panel" id="app-panel" aria-label="Homelab apps">
       <div class="launcher__heading">
         <h2>Apps</h2>
         <button class="panel-close" id="launcher-close" aria-label="Close apps"><svg><use href="#close"/></svg></button>
       </div>
       <ul class="app-list" id="app-list">
+        <li>
+          <a class="app" data-service="nas" href="https://ksjves.com/nas" target="_blank" rel="noopener noreferrer">
+            <span class="app__icon" aria-hidden="true"><svg><use href="#nas"/></svg></span>
+            <span class="app__copy"><strong>NAS</strong><small>Network storage</small></span>
+            <span class="app__action" aria-hidden="true"><svg><use href="#external"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="app" data-service="jellyfin" href="https://ksjves.com/jellyfin" target="_blank" rel="noopener noreferrer">
+            <span class="app__icon" aria-hidden="true"><svg><use href="#jellyfin"/></svg></span>
+            <span class="app__copy"><strong>Jellyfin</strong><small>Media library</small></span>
+            <span class="app__action" aria-hidden="true"><svg><use href="#external"/></svg></span>
+          </a>
+        </li>
         <li id="arr-group">
           <details class="app-group">
             <summary class="app app-group__toggle">
@@ -61,8 +75,58 @@
               <strong>Arr</strong>
               <span class="app__action app-group__arrow" aria-hidden="true"><svg><use href="#chevron"/></svg></span>
             </summary>
-            <ul class="app-list app-group__list" id="arr-list"></ul>
+            <ul class="app-list app-group__list">
+              <li>
+                <a class="app" data-service="radarr" href="https://ksjves.com/radarr" target="_blank" rel="noopener noreferrer">
+                  <span class="app__icon" aria-hidden="true"><svg><use href="#radarr"/></svg></span>
+                  <span class="app__copy"><strong>Radarr</strong><small>Movies</small></span>
+                  <span class="app__action" aria-hidden="true"><svg><use href="#external"/></svg></span>
+                </a>
+              </li>
+              <li>
+                <a class="app" data-service="sonarr" href="https://ksjves.com/sonarr" target="_blank" rel="noopener noreferrer">
+                  <span class="app__icon" aria-hidden="true"><svg><use href="#sonarr"/></svg></span>
+                  <span class="app__copy"><strong>Sonarr</strong><small>TV series</small></span>
+                  <span class="app__action" aria-hidden="true"><svg><use href="#external"/></svg></span>
+                </a>
+              </li>
+              <li>
+                <a class="app" data-service="qbittorrent" href="https://ksjves.com/qbittorrent" target="_blank" rel="noopener noreferrer">
+                  <span class="app__icon" aria-hidden="true"><svg><use href="#qbittorrent"/></svg></span>
+                  <span class="app__copy"><strong>qBittorrent</strong><small>Downloads</small></span>
+                  <span class="app__action" aria-hidden="true"><svg><use href="#external"/></svg></span>
+                </a>
+              </li>
+              <li>
+                <a class="app" data-service="jellyseerr" href="https://ksjves.com/jellyseerr" target="_blank" rel="noopener noreferrer">
+                  <span class="app__icon" aria-hidden="true"><svg><use href="#jellyseerr"/></svg></span>
+                  <span class="app__copy"><strong>Jellyseerr</strong><small>Media requests</small></span>
+                  <span class="app__action" aria-hidden="true"><svg><use href="#external"/></svg></span>
+                </a>
+              </li>
+            </ul>
           </details>
+        </li>
+        <li>
+          <a class="app" data-service="prowlarr" href="https://ksjves.com/prowlarr" target="_blank" rel="noopener noreferrer">
+            <span class="app__icon" aria-hidden="true"><svg><use href="#prowlarr"/></svg></span>
+            <span class="app__copy"><strong>Prowlarr</strong><small>Indexers</small></span>
+            <span class="app__action" aria-hidden="true"><svg><use href="#external"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="app" data-service="stalwart" href="https://ksjves.com/stalwart" target="_blank" rel="noopener noreferrer">
+            <span class="app__icon" aria-hidden="true"><svg><use href="#stalwart"/></svg></span>
+            <span class="app__copy"><strong>Stalwart</strong><small>Mail server</small></span>
+            <span class="app__action" aria-hidden="true"><svg><use href="#external"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="app" id="deployments-link" href="./deployments/">
+            <span class="app__icon" aria-hidden="true"><svg><use href="#deployments"/></svg></span>
+            <span class="app__copy"><strong>Deployments</strong><small>Manage services</small></span>
+            <span class="app__action" aria-hidden="true"><svg><use href="#chevron"/></svg></span>
+          </a>
         </li>
       </ul>
     </nav>
