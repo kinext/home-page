@@ -17,7 +17,7 @@ from waitress import serve
 
 ROOT = Path(__file__).resolve().parent
 PUBLIC_FILES = {
-    "index.html", "home.css", "launcher.js", "dashboard-config.js",
+    "index.html", "styles.css", "app.js", "dashboard-config.js",
     "mountain.jpg", "pages.css", "deployments.js",
 }
 SERVICES = {
