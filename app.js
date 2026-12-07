@@ -1,18 +1,27 @@
-const services = [
+const primaryServices = [
   ['nas', 'NAS', 'Network storage', '#62b4ff'],
   ['jellyfin', 'Jellyfin', 'Media library', '#bca3ff'],
+];
+const arrServices = [
   ['radarr', 'Radarr', 'Movies', '#ffd67c'],
-  ['prowlarr', 'Prowlarr', 'Indexers', '#ffbc93'],
   ['sonarr', 'Sonarr', 'TV series', '#81def2'],
+  ['qbittorrent', 'qBittorrent', 'Downloads', '#8bd5ff'],
+  ['jellyseerr', 'Jellyseerr', 'Media requests', '#c5b5ff'],
+];
+const otherServices = [
+  ['prowlarr', 'Prowlarr', 'Indexers', '#ffbc93'],
   ['stalwart', 'Stalwart', 'Mail server', '#aabaff'],
   ['deployments', 'Deployments', 'Manage services', '#85e4cf'],
 ];
+const services = [...primaryServices, ...arrServices, ...otherServices];
 const serviceOrigin = 'https://ksjves.com';
 const storageKey = 'myhomelab:service-links';
 const launcher = document.querySelector('#launcher');
 const launcherButton = document.querySelector('#launcher-button');
 const panel = document.querySelector('#app-panel');
 const list = document.querySelector('#app-list');
+const arrGroup = document.querySelector('#arr-group');
+const arrList = document.querySelector('#arr-list');
 const dialog = document.querySelector('#settings-dialog');
 const form = document.querySelector('#settings-form');
 const fields = document.querySelector('#settings-fields');
@@ -62,22 +71,24 @@ function serviceUrl(value) {
   return '';
 }
 
+function appRow([id, name, description, color]) {
+  const row = document.createElement('li');
+  const control = document.createElement('a');
+  control.className = 'app';
+  control.style.setProperty('--app-color', color);
+  control.innerHTML = `<span class="app__icon"><svg><use href="#${id}"/></svg></span>
+    <span class="app__copy"><strong>${name}</strong><small>${description}</small></span>
+    <span class="app__action" aria-hidden="true"><svg><use href="#external"/></svg></span>`;
+  control.href = serviceUrl(links[id]) || `${serviceOrigin}/${id}`;
+  control.target = '_blank';
+  control.rel = 'noopener noreferrer';
+  row.append(control);
+  return row;
+}
+
 function renderApps() {
-  const rows = services.map(([id, name, description, color]) => {
-    const row = document.createElement('li');
-    const control = document.createElement('a');
-    control.className = 'app';
-    control.style.setProperty('--app-color', color);
-    control.innerHTML = `<span class="app__icon"><svg><use href="#${id}"/></svg></span>
-      <span class="app__copy"><strong>${name}</strong><small>${description}</small></span>
-      <span class="app__action" aria-hidden="true"><svg><use href="#external"/></svg></span>`;
-    control.href = serviceUrl(links[id]) || `${serviceOrigin}/${id}`;
-    control.target = '_blank';
-    control.rel = 'noopener noreferrer';
-    row.append(control);
-    return row;
-  });
-  list.replaceChildren(...rows);
+  arrList.replaceChildren(...arrServices.map(appRow));
+  list.replaceChildren(...primaryServices.map(appRow), arrGroup, ...otherServices.map(appRow));
 }
 
 function setLauncher(open) {
